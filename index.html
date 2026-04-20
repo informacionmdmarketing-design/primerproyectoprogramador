@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- ✅ CONFIGURACIÓN TÉCNICA Y SEO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description" content="Creamos Landing Pages profesionales que convierten visitas en clientes. Diseño optimizado, resultados medibles y soporte real.">
+    <meta name="author" content="MD Landing Pages">
+    
+    <title>MD Landing Pages | Convierte Visitas en Clientes Reales</title>
+    
+    <!-- ✅ FAVICON Y APPLE TOUCH ICON -->
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    
+    <!-- ✅ FUENTE INTER (Estilo Europeo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === VARIABLES DE COLOR - ESTILO EUROPEO PREMIUM === */
+        :root {
+            /* Colores principales */
+            --navy-dark: #0A192F;
+            --navy: #0b2a4a;
+            --brand-red: #E11D48;
+            --brand-red-dark: #9F1239;
+            
+            /* Colores neutros */
+            --white: #ffffff;
+            --gray-light: #f8f9fa;
+            --gray: #6b7280;
+            --gray-dark: #374151;
+            
+            /* Sombras y efectos */
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+            --shadow: 0 15px 35px rgba(0,0,0,0.1);
+            --shadow-hover: 0 25px 50px rgba(0,0,0,0.15);
+            --shadow-red: 0 10px 25px rgba(225, 29, 72, 0.3);
+            
+            /* Bordes y radios */
+            --radius-sm: 8px;
+            --radius: 16px;
+            --radius-lg: 24px;
+            --radius-full: 50px;
+            
+            /* Transiciones */
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* === RESET Y BASE === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--white);
+            color: var(--gray-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        img { max-width: 100%; height: auto; display: block; }
+        ul { list-style: none; }
+        button { font-family: inherit; }
+
+        /* === UTILIDADES === */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .section {
+            padding: 100px 0;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        .section-title h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 900;
+            color: var(--navy-dark);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+        .section-title p {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        .text-center { text-align: center; }
+        .text-red { color: var(--brand-red); }
+        .font-bold { font-weight: 700; }
+
+        /* === NAVBAR === */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 70px;
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 900;
+            font-size: 22px;
+            color: var(--white);
+        }
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.9);
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 8px 4px;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0; right: 0;
+            height: 2px;
+            background: var(--brand-red);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        .nav-links a:hover { color: var(--white); }
+        .nav-links a:hover::after { transform: scaleX(1); }
+        .nav-cta {
+            background: var(--brand-red);
+            color: white !important;
+            padding: 10px 24px !important;
+            border-radius: var(--radius-full);
+            box-shadow: var(--shadow-red);
+        }
+        .nav-cta:hover {
+            background: var(--brand-red-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(225, 29, 72, 0.4);
+        }
+        .nav-cta::after { display: none !important; }
+
+        /* === HERO SECTION === */
+        .hero {
+            padding: 180px 20px 120px;
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%; right: -20%;
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(225,29,72,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 8s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 0.5; }
+        }
+        .hero-content {
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.15);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+        }
+        .hero h1 {
+            font-size: clamp(36px, 5.5vw, 58px);
+            font-weight: 900;
+            margin-bottom: 24px;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+        .hero h1 span {
+            color: var(--brand-red);
+            position: relative;
+        }
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 8px; left: 0; right: 0;
+            height: 12px;
+            background: rgba(225, 29, 72, 0.2);
+            border-radius: 8px;
+            z-index: -1;
+        }
+        .hero p {
+            font-size: clamp(18px, 2.5vw, 22px);
+            color: rgba(255,255,255,0.92);
+            margin-bottom: 48px;
+            line-height: 1.75;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-ctas {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--brand-red);
+            color: white;
+            padding: 18px 36px;
+            border-radius: var(--radius-full);
+            font-weight: 800;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-red);
+        }
+        .btn-primary:hover {
+            background: var(--brand-red-dark);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(225, 29, 72, 0.45);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            color: white;
+            padding: 18px 36px;
+            border-radius: var(--radius-full);
+            font-weight: 800;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: var(--transition);
+            border: 2px solid rgba(255,255,255,0.35);
+            cursor: pointer;
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.12);
+            border-color: white;
+            transform: translateY(-4px);
+        }
+        .hero-trust {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            color: rgba(255,255,255,0.85);
+        }
+        .hero-trust-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .hero-trust-item strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        /* === PROBLEMA Y SOLUCIÓN === */
+        .pain-solution {
+            background: var(--gray-light);
+        }
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+        .pain-content h3 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--navy-dark);
+            margin-bottom: 24px;
+            line-height: 1.3;
+        }
+        .pain-list {
+            margin-bottom: 32px;
+        }
+        .pain-list li {
+            padding: 12px 0;
+            font-size: 16px;
+            color: var(--gray-dark);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .pain-list li::before {
+            content: '❌';
+            flex-shrink: 0;
+            font-size: 18px;
+        }
+        .solution-list li::before {
+            content: '✅';
+            color: var(--brand-red);
+            font-weight: 900;
+        }
+        .solution-box {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--brand-red);
+        }
+        .solution-box h4 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--navy-dark);
+            margin-bottom: 20px;
+        }
+        .solution-box ul {
+            margin-bottom: 24px;
+        }
+        .solution-box li {
+            padding: 10px 0;
+            font-size: 15px;
+            color: var(--gray-dark);
+        }
+
+        /* === BENEFICIOS CLAVE === */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 32px;
+        }
+        .benefit-card {
+            text-align: center;
+            padding: 32px 24px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        .benefit-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow);
+            border-color: rgba(225, 29, 72, 0.2);
+        }
+        .benefit-icon {
+            font-size: 42px;
+            margin-bottom: 20px;
+            color: var(--brand-red);
+        }
+        .benefit-title {
+            font-weight: 800;
+            font-size: 19px;
+            color: var(--navy-dark);
+            margin-bottom: 14px;
+            line-height: 1.3;
+        }
+        .benefit-desc {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* === CÓMO FUNCIONA === */
+        .how-it-works {
+            background: var(--white);
+        }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            position: relative;
+        }
+        .steps-grid::before {
+            content: '';
+            position: absolute;
+            top: 40px; left: 10%; right: 10%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--brand-red), transparent);
+            z-index: 0;
+        }
+        @media (max-width: 768px) {
+            .steps-grid::before { display: none; }
+        }
+        .step-card {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--brand-red) 0%, var(--brand-red-dark) 100%);
+            color: white;
+            border-radius: 50%;
+            font-weight: 900;
+            font-size: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-red);
+        }
+        .step-title {
+            font-weight: 800;
+            font-size: 20px;
+            color: var(--navy-dark);
+            margin-bottom: 14px;
+        }
+        .step-desc {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* === PRUEBA SOCIAL / CASOS DE ÉXITO === */
+        .social-proof {
+            background: var(--gray-light);
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+        .testimonial-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px; left: 28px;
+            font-size: 64px;
+            color: rgba(225, 29, 72, 0.1);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        .testimonial-stars {
+            color: #fbbf24;
+            font-size: 18px;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+        }
+        .testimonial-text {
+            font-size: 16px;
+            color: var(--gray-dark);
+            line-height: 1.7;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .author-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .author-info h5 {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--navy-dark);
+        }
+        .author-info p {
+            font-size: 13px;
+            color: var(--gray);
+        }
+        .clients-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            opacity: 0.7;
+        }
+        .client-logo {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--gray);
+            padding: 12px 24px;
+            background: rgba(255,255,255,0.8);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* === PLANES DE PRECIOS === */
+        .pricing-section {
+            background: var(--white);
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            align-items: start;
+        }
+        .pricing-card {
+            background: var(--gray-light);
+            border-radius: var(--radius-lg);
+            padding: 48px 36px;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+        }
+        .pricing-card.featured {
+            border-color: var(--brand-red);
+            background: var(--white);
+            transform: scale(1.04);
+            box-shadow: var(--shadow-hover);
+            z-index: 2;
+        }
+        .pricing-card.featured:hover {
+            transform: scale(1.04) translateY(-8px);
+        }
+        .pricing-badge {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--brand-red);
+            color: white;
+            padding: 8px 28px;
+            border-radius: var(--radius-full);
+            font-weight: 800;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        .pricing-name {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--navy-dark);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+        .pricing-price {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin: 20px 0 8px;
+        }
+        .pricing-price .amount {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--brand-red);
+        }
+        .pricing-price .period {
+            font-size: 15px;
+            color: var(--gray);
+        }
+        .pricing-maintenance {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 28px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+        .pricing-features {
+            margin-bottom: 36px;
+            flex-grow: 1;
+        }
+        .pricing-features li {
+            padding: 12px 0;
+            font-size: 15px;
+            color: var(--gray-dark);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--brand-red);
+            font-weight: 900;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .pricing-cta {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: var(--navy-dark);
+            color: white;
+            padding: 16px;
+            border-radius: var(--radius);
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        .pricing-cta:hover {
+            background: var(--navy);
+            transform: translateY(-2px);
+        }
+        .pricing-card.featured .pricing-cta {
+            background: var(--brand-red);
+            box-shadow: var(--shadow-red);
+        }
+        .pricing-card.featured .pricing-cta:hover {
+            background: var(--brand-red-dark);
+        }
+        .pricing-note {
+            text-align: center;
+            margin-top: 48px;
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        .pricing-note strong {
+            color: var(--navy-dark);
+            font-weight: 700;
+        }
+
+        /* === BANNER PERSONALIZADO === */
+        .custom-banner {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+            padding: 70px 30px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            color: white;
+            margin: 80px auto;
+            max-width: 950px;
+            position: relative;
+            overflow: hidden;
+        }
+        .custom-banner::before {
+            content: '';
+            position: absolute;
+            top: -150px; right: -150px;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(225,29,72,0.18) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .custom-banner h3 {
+            font-size: clamp(26px, 4.5vw, 36px);
+            font-weight: 900;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+            line-height: 1.2;
+        }
+        .custom-banner p {
+            font-size: 17px;
+            color: rgba(255,255,255,0.92);
+            margin-bottom: 36px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+            line-height: 1.7;
+        }
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #25D366;
+            color: white;
+            padding: 18px 40px;
+            border-radius: var(--radius-full);
+            font-weight: 800;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: var(--transition);
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+        }
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.45);
+        }
+
+        /* === FAQ === */
+        .faq-section {
+            background: var(--gray-light);
+        }
+        .faq-grid {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            background: var(--white);
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .faq-question {
+            padding: 22px 28px;
+            font-weight: 700;
+            font-size: 17px;
+            color: var(--navy-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        .faq-question:hover {
+            background: rgba(225, 29, 72, 0.04);
+        }
+        .faq-question::after {
+            content: '+';
+            font-size: 24px;
+            color: var(--brand-red);
+            font-weight: 300;
+            transition: transform 0.3s;
+        }
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding: 0 28px;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 0 28px 22px;
+        }
+        .faq-answer p {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* === FORMULARIO DE CONTACTO === */
+        .contact-section {
+            background: var(--white);
+        }
+        .contact-form {
+            max-width: 650px;
+            margin: 0 auto;
+            background: var(--gray-light);
+            padding: 50px 40px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+        }
+        .form-header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+        .form-header h3 {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--navy-dark);
+            margin-bottom: 12px;
+        }
+        .form-header p {
+            font-size: 16px;
+            color: var(--gray);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 600px) {
+            .form-grid { grid-template-columns: 1fr; }
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--navy-dark);
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+            background: white;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--brand-red);
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.1);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+        .form-submit {
+            width: 100%;
+            background: var(--brand-red);
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 800;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 12px;
+        }
+        .form-submit:hover {
+            background: var(--brand-red-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-red);
+        }
+        .form-submit:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .form-note {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 13px;
+            color: var(--gray);
+        }
+        .form-success {
+            display: none;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        /* === FOOTER === */
+        .footer {
+            background: var(--navy-dark);
+            color: white;
+            padding: 70px 20px 30px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-brand h3 {
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .footer-brand p {
+            font-size: 15px;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.7;
+        }
+        .footer-links h4 {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--brand-red);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 24px;
+        }
+        .footer-links ul {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .footer-links a {
+            font-size: 15px;
+            color: rgba(255,255,255,0.85);
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: var(--brand-red);
+        }
+        .footer-payments {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+        }
+        .footer-payments p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.65);
+            margin-bottom: 16px;
+        }
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .payment-badge {
+            font-size: 13px;
+            color: rgba(255,255,255,0.85);
+            background: rgba(255,255,255,0.12);
+            padding: 8px 20px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 36px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.45);
+        }
+
+        /* === BOTÓN WHATSAPP FLOTANTE === */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 32px;
+            right: 32px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            z-index: 2000;
+            transition: var(--transition);
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1) translateY(-4px);
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.5);
+        }
+        .whatsapp-float img {
+            width: 32px;
+            height: 32px;
+            filter: brightness(0) invert(1);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 900px) {
+            .navbar { padding: 0 20px; }
+            .nav-links { display: none; }
+            .hero { padding: 160px 20px 100px; }
+            .hero-ctas { flex-direction: column; align-items: center; }
+            .btn-primary, .btn-secondary { width: 100%; max-width: 340px; justify-content: center; }
+            .pricing-card.featured { transform: none; }
+            .pricing-card.featured:hover { transform: translateY(-8px); }
+            .custom-banner { margin: 60px 15px; }
+            .section { padding: 80px 0; }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 0 16px; }
+            .section-title h2 { font-size: 32px; }
+            .pricing-grid { gap: 24px; }
+            .contact-form { padding: 40px 24px; }
+            .whatsapp-float { width: 54px; height: 54px; bottom: 24px; right: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <!-- ✅ REEMPLAZA CON TU LOGO REAL -->
+            <img src="/logo-md.png" alt="MD Landing Pages" onerror="this.style.display='none'; this.parentElement.innerHTML='🚀 MD'">
+        </a>
+        <div class="nav-links">
+            <a href="#problema">Problema</a>
+            <a href="#beneficios">Beneficios</a>
+            <a href="#como-funciona">Cómo Funciona</a>
+            <a href="#casos">Casos de Éxito</a>
+            <a href="#planes">Planes</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contacto" class="nav-cta">Cotizar Ahora</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-badge">🎯 +200 Landing Pages Entregadas</div>
+            <h1>Crea <span>Landing Pages Que Convierten</span>: ¡Atrae Más Clientes y Vende Más!</h1>
+            <p>Diseño web optimizado para la conversión, enfocado en resultados medibles para tu negocio. Sin tecnicismos, sin esperas, sin sorpresas.</p>
+            <div class="hero-ctas">
+                <a href="#planes" class="btn-primary">🚀 Ver Planes y Precios</a>
+                <a href="#contacto" class="btn-secondary">💬 Cotizar Proyecto</a>
+            </div>
+            <div class="hero-trust">
+                <div class="hero-trust-item">⭐ <strong>4.9/5</strong> en reseñas</div>
+                <div class="hero-trust-item">⚡ Entrega en <strong>5-15 días</strong></div>
+                <div class="hero-trust-item">🔒 <strong>Garantía</strong> de satisfacción</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEMA Y SOLUCIÓN -->
+    <section class="section pain-solution" id="problema">
+        <div class="container">
+            <div class="pain-grid">
+                <div class="pain-content">
+                    <h3>¿Cansado de que tus campañas publicitarias no generen ventas?</h3>
+                    <ul class="pain-list">
+                        <li>Tu sitio web no convierte visitantes en clientes</li>
+                        <li>Pierdes dinero en anuncios que no generan ROI</li>
+                        <li>Tus competidores capturan a tus clientes potenciales</li>
+                        <li>No sabes si tu inversión en marketing está funcionando</li>
+                    </ul>
+                    <p style="font-size: 17px; color: var(--gray-dark); font-weight: 600;">
+                        👉 El problema no es tu producto. Es tu página.
+                    </p>
+                </div>
+                <div class="solution-box">
+                    <h4>Nosotros transformamos tus visitas en clientes fieles</h4>
+                    <ul class="solution-list">
+                        <li>Diseño enfocado 100% en conversión</li>
+                        <li>Copywriting persuasivo que vende por ti</li>
+                        <li>Velocidad de carga optimizada para Google</li>
+                        <li>Integración con tus herramientas de marketing</li>
+                        <li>Resultados medibles con reportes claros</li>
+                    </ul>
+                    <a href="#contacto" class="btn-primary" style="width: 100%; justify-content: center;">
+                        Quiero Más Conversiones →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFICIOS CLAVE -->
+    <section class="section" id="beneficios">
+        <div class="container">
+            <div class="section-title">
+                <h2>Beneficios Clave de Trabajar con MD</h2>
+                <p>Enfocados en lo que realmente importa: tus resultados.</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">📈</div>
+                    <h4 class="benefit-title">Aumento del 200%+ en conversiones</h4>
+                    <p class="benefit-desc">Diseño estratégico que guía al visitante hacia la acción que deseas.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎨</div>
+                    <h4 class="benefit-title">Diseño profesional y adaptado</h4>
+                    <p class="benefit-desc">Cada landing refleja tu marca y conecta emocionalmente con tu audiencia.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h4 class="benefit-title">Velocidad ultra optimizada</h4>
+                    <p class="benefit-desc">Carga en menos de 2 segundos. Google te premiará con mejor posicionamiento.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔗</div>
+                    <h4 class="benefit-title">Integración total</h4>
+                    <p class="benefit-desc">Conectamos tu landing con CRM, email marketing, analytics y más.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📊</div>
+                    <h4 class="benefit-title">Resultados medibles</h4>
+                    <p class="benefit-desc">Dashboard con métricas claras. Sabrás exactamente qué funciona y qué no.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">👥</div>
+                    <h4 class="benefit-title">Soporte real, no bots</h4>
+                    <p class="benefit-desc">Personas reales te acompañan antes, durante y después del lanzamiento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="section how-it-works" id="como-funciona">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cómo Funciona: Simple, Rápido, Efectivo</h2>
+                <p>Un proceso claro en 4 pasos para que sepas exactamente qué esperar.</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h4 class="step-title">Consulta Inicial</h4>
+                    <p class="step-desc">Entendemos tus objetivos, audiencia y métricas de éxito en una llamada de 30 min.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h4 class="step-title">Diseño y Desarrollo</h4>
+                    <p class="step-desc">Creamos tu landing page con diseño enfocado en conversión y tecnología rápida.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h4 class="step-title">Revisión y Ajustes</h4>
+                    <p class="step-desc">Te presentamos el resultado. Ajustamos hasta que estés 100% satisfecho.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h4 class="step-title">Lanzamiento + Soporte</h4>
+                    <p class="step-desc">Publicamos tu landing y te enseñamos a usarla. Soporte incluido post-lanzamiento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRUEBA SOCIAL / CASOS DE ÉXITO -->
+    <section class="section social-proof" id="casos">
+        <div class="container">
+            <div class="section-title">
+                <h2>Casos de Éxito Reales</h2>
+                <p>Resultados medibles para negocios como el tuyo.</p>
+            </div>
+            
+            <!-- Testimonios -->
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Antes de MD, tenía 5 visitas diarias y cero ventas. Ahora tengo 45 leads calificados por semana. ¡Mi negocio creció 300% en 3 meses!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MG</div>
+                        <div class="author-info">
+                            <h5>María González</h5>
+                            <p>Dueña, Tienda Online "EcoVida"</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"La landing que hicieron para mi consultoría financiera convirtió el 12% de visitantes en clientes. La mejor inversión que hice este año."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">CR</div>
+                        <div class="author-info">
+                            <h5>Carlos Ramírez</h5>
+                            <p>Consultor Financiero Independiente</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Necesitábamos una landing urgente para lanzar nuestro curso online. MD la entregó en 7 días y superó nuestras expectativas de inscripciones."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AL</div>
+                        <div class="author-info">
+                            <h5>Ana López</h5>
+                            <p>Directora, Academia Digital "ProSkills"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logos de clientes (placeholder) -->
+            <div class="clients-logos">
+                <div class="client-logo">TechStart</div>
+                <div class="client-logo">SaludPlus</div>
+                <div class="client-logo">EduOnline</div>
+                <div class="client-logo">GastroApp</div>
+                <div class="client-logo">ServiciosPro</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANES DE PRECIOS -->
+    <section class="section pricing-section" id="planes">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Planes</h2>
+                <p>Transparencia total, sin costos ocultos. Elige el que mejor se adapte a tu proyecto.</p>
+            </div>
+            <div class="pricing-grid">
+                <!-- LANDING START -->
+                <div class="pricing-card">
+                    <h3 class="pricing-name">Landing Start</h3>
+                    <div class="pricing-price">
+                        <span class="amount">$450.000</span>
+                        <span class="period">/pago único</span>
+                    </div>
+                    <div class="pricing-maintenance">Mantenimiento opcional: $45.000/mes</div>
+                    <ul class="pricing-features">
+                        <li>Diseño web profesional</li>
+                        <li>Hasta 5 secciones/páginas</li>
+                        <li>Hosting 1GB incluido</li>
+                        <li>1 correo corporativo</li>
+                        <li>Certificado SSL incluido</li>
+                        <li>Versión 100% para móviles</li>
+                        <li>Botón de WhatsApp integrado</li>
+                        <li>Formulario de contacto funcional</li>
+                        <li>Iconos de redes sociales</li>
+                        <li>Mapa de ubicación (Google Maps)</li>
+                        <li>Galería de imágenes optimizada</li>
+                        <li>Indexación básica en Google</li>
+                        <li>Entrega: 5 días hábiles</li>
+                    </ul>
+                    <a href="#contacto" class="pricing-cta">💳 Comenzar con Start</a>
+                </div>
+
+                <!-- LANDING PRO (DESTACADO) -->
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">⭐ MÁS POPULAR</div>
+                    <h3 class="pricing-name">Landing Pro</h3>
+                    <div class="pricing-price">
+                        <span class="amount">$850.000</span>
+                        <span class="period">/pago único</span>
+                    </div>
+                    <div class="pricing-maintenance">Mantenimiento opcional: $65.000/mes</div>
+                    <ul class="pricing-features">
+                        <li><strong>Todo lo del Plan Start +</strong></li>
+                        <li>Diseño 100% a la medida</li>
+                        <li>Hasta 10 secciones/páginas</li>
+                        <li>Hosting 3GB incluido</li>
+                        <li>5 correos corporativos</li>
+                        <li>Velocidad ultra optimizada</li>
+                        <li>SEO básico incluido</li>
+                        <li>Copywriting persuasivo</li>
+                        <li>Integración con Google Analytics</li>
+                        <li>Soporte prioritario por WhatsApp</li>
+                        <li>Capacitación de uso incluida</li>
+                        <li>Entrega: 10 días hábiles</li>
+                    </ul>
+                    <a href="#contacto" class="pricing-cta">🚀 Comenzar con Pro</a>
+                </div>
+
+                <!-- LANDING ENTERPRISE -->
+                <div class="pricing-card">
+                    <h3 class="pricing-name">Landing Enterprise</h3>
+                    <div class="pricing-price">
+                        <span class="amount">$1.500.000</span>
+                        <span class="period">/pago único</span>
+                    </div>
+                    <div class="pricing-maintenance">Mantenimiento opcional: $120.000/mes</div>
+                    <ul class="pricing-features">
+                        <li><strong>Todo lo del Plan Pro +</strong></li>
+                        <li>Hasta 10 páginas completas</li>
+                        <li>Hosting 5GB incluido</li>
+                        <li>Panel autoadministrable</li>
+                        <li>Funnel de ventas completo</li>
+                        <li>Copywriting profesional avanzado</li>
+                        <li>Integración con CRM (Make, Zapier)</li>
+                        <li>Asistencia técnica prioritaria</li>
+                        <li>Reportes mensuales de rendimiento</li>
+                        <li>Consultoría estratégica incluida</li>
+                        <li>Garantía de satisfacción extendida</li>
+                        <li>Entrega: 15 días hábiles</li>
+                    </ul>
+                    <a href="#contacto" class="pricing-cta">💎 Comenzar con Enterprise</a>
+                </div>
+            </div>
+            <p class="pricing-note">
+                ⏱️ <strong>Respuesta garantizada:</strong> 24-72 horas • 
+                🔄 <strong>Mantenimiento opcional:</strong> Actualizaciones, soporte y backups • 
+                💳 <strong>Pagos procesados por:</strong> Flow.cl • 
+                🎁 <strong>Bonus:</strong> Auditoría SEO gratis con cualquier plan
+            </p>
+        </div>
+    </section>
+
+    <!-- BANNER PERSONALIZADO -->
+    <div class="container">
+        <div class="custom-banner">
+            <h3>¿Necesitas una Landing Page 100% a Medida?</h3>
+            <p>Cada negocio es único. Si tus objetivos no encajan en nuestros planes estándar, creamos una solución personalizada con las funcionalidades exactas que necesitas.</p>
+            <a href="https://wa.me/56927133000" target="_blank" class="btn-whatsapp">
+                💬 Hablemos por WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <section class="section faq-section" id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Preguntas Frecuentes</h2>
+                <p>Resolvemos tus dudas antes de que preguntes.</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">¿Cuánto tiempo tardan en entregar una landing page?</div>
+                    <div class="faq-answer">
+                        <p>Depende del plan: Landing Start (5 días), Pro (10 días), Enterprise (15 días). Estos tiempos son hábiles y comienzan una vez aprobado el diseño y recibido el pago inicial.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué incluye exactamente el precio?</div>
+                    <div class="faq-answer">
+                        <p>El precio incluye: diseño, desarrollo, hosting por 1 año, dominio (.cl o .com) por 1 año, correos corporativos, SSL, optimización móvil y entrega de archivos. El mantenimiento es opcional y se cobra aparte si lo deseas.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Dan soporte después de la entrega?</div>
+                    <div class="faq-answer">
+                        <p>¡Sí! Incluimos 30 días de soporte gratuito post-lanzamiento para ajustes menores. Si contratas el mantenimiento mensual, tendrás soporte prioritario, actualizaciones de seguridad y backups automáticos.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Puedo hacer cambios después de la entrega?</div>
+                    <div class="faq-answer">
+                        <p>Por supuesto. Durante el proceso de revisión puedes solicitar ajustes ilimitados hasta que estés 100% satisfecho. Después de la entrega, los cambios mayores tienen un costo según complejidad, o puedes contratar nuestro plan de mantenimiento.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">¿Qué pasa si no estoy satisfecho con el resultado?</div>
+                    <div class="faq-answer">
+                        <p>Ofrecemos garantía de satisfacción: si después de la revisión final no estás conforme, trabajamos en ajustes adicionales sin costo hasta que tu landing cumpla con tus expectativas. Tu éxito es nuestro éxito.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE CONTACTO -->
+    <section class="section contact-section" id="contacto">
+        <div class="container">
+            <div class="section-title">
+                <h2>¿Listo para Construir tu Base Digital?</h2>
+                <p>Rellena este formulario y recibe una propuesta personalizada en menos de 24 horas.</p>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-header">
+                    <h3>Solicita tu Propuesta Gratuita</h3>
+                    <p>Te contactaremos para entender tu proyecto y ofrecerte la mejor solución.</p>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre o empresa">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="tu@empresa.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono / WhatsApp</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="+56 9 ...">
+                    </div>
+                    <div class="form-group">
+                        <label for="asunto">Asunto</label>
+                        <input type="text" id="asunto" name="asunto" placeholder="Ej: Quiero una Landing Pro">
+                    </div>
+                    <div class="form-group full">
+                        <label for="mensaje">Cuéntanos sobre tu proyecto *</label>
+                        <textarea id="mensaje" name="mensaje" required placeholder="¿Qué tipo de landing necesitas? ¿Cuál es tu objetivo principal?"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="form-submit" id="btnEnviar">🚀 Enviar Solicitud</button>
+                <p class="form-note">🔒 Tus datos están seguros • 📧 Respuesta en 24-72 horas</p>
+                <div class="form-success" id="formSuccess">
+                    ✅ ¡Solicitud enviada con éxito! Te contactaremos en menos de 24 horas.
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>🚀 MD Landing Pages</h3>
+                <p>Expertos en construcción digital que convierte visitantes en clientes reales. Tu base sólida para crecer en internet.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Enlaces</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#problema">Problema</a></li>
+                    <li><a href="#beneficios">Beneficios</a></li>
+                    <li><a href="#planes">Planes</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="/terminos">Términos y Condiciones</a></li>
+                    <li><a href="/privacidad">Política de Privacidad</a></li>
+                    <li><a href="/cookies">Política de Cookies</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="mailto:hola@mdlandingpages.cl">hola@mdlandingpages.cl</a></li>
+                    <li><a href="https://wa.me/56927133000" target="_blank">+56 9 2713 3000</a></li>
+                    <li><a href="#">Santiago, Chile</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-payments">
+            <p>Pagos procesados de forma segura por Flow.cl</p>
+            <div class="payment-methods">
+                <span class="payment-badge">💳 Tarjetas de Crédito/Débito</span>
+                <span class="payment-badge">🏦 Webpay Plus</span>
+                <span class="payment-badge">🔄 Transferencia Bancaria</span>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 MD Landing Pages. Santiago de Chile • Todos los derechos reservados
+        </div>
+    </footer>
+
+    <!-- BOTÓN WHATSAPP FLOTANTE -->
+    <a href="https://wa.me/56927133000" 
+       class="whatsapp-float" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Contáctanos por WhatsApp">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    </a>
+
+    <!-- ✅ SCRIPT PARA FAQ (ACORDEÓN) -->
+    <script>
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Cerrar todos
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                
+                // Abrir el clickeado si no estaba activo
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+    <!-- ✅ SCRIPT PARA ENVIAR FORMULARIO AL WEBHOOK DE MAKE -->
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('btnEnviar');
+            const formSuccess = document.getElementById('formSuccess');
+            const formData = new FormData(this);
+            
+            // Agregar metadatos
+            formData.append('timestamp', new Date().toISOString());
+            formData.append('origen', 'MD Landing Page - Netlify');
+            formData.append('pagina', window.location.href);
+            
+            // Deshabilitar botón
+            const originalText = btn.innerText;
+            btn.innerText = 'Enviando...';
+            btn.disabled = true;
+            
+            try {
+                const response = await fetch('https://hook.us2.make.com/7vwqa3sk6o2wg659few2h2uqznc8to2x', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    // Mostrar mensaje de éxito
+                    this.style.display = 'none';
+                    formSuccess.style.display = 'block';
+                    
+                    // Scroll suave al mensaje
+                    formSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    throw new Error('Error en el servidor');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('⚠️ Hubo un problema al enviar tu solicitud. Por favor, contáctanos directamente por WhatsApp.');
+            } finally {
+                // Restaurar botón (por si acaso)
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+
+
+    <!-- ... todo el contenido anterior de tu página ... -->
+
+    <div class="footer">
+        <p>© 2026 MD - Servicios Globales. Todos los derechos reservados.</p>
+    </div>
+
+    <!-- COPIAR DESDE AQUÍ: ESPACIO PARA GOOGLE ANALYTICS (DESACTIVADO) -->
+    <!-- Cuando tengas tu código, reemplaza las XXXXX y quita los símbolos de comentario -->
+    <!-- 
+    <script async src="https://googletagmanager.com"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    -->
+    <!-- FIN DEL ESPACIO -->
+
+</body>
+</html>
+</body>
+</html>
